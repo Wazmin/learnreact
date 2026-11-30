@@ -172,6 +172,66 @@ export default App;
 
 ---
 
+## 2026-11-30 — Props, premier composant et structures de données
+
+**Prochaine étape : https://handsonreact.com/docs/prop-types**
+
+### Ce qui a été fait / vu
+- Leçon **Props** + labs TypeScript **Your First Component** et
+  **Creating Data Structures** (données mock des projets).
+- Nouveau composant **`Greeter`** (`src/greeter/`) :
+  - `GreeterProps.ts` : type des props (`first`, `last`, tous deux `string`).
+  - `Greeter.tsx` : affiche `<h1>Hello, {first} {last}</h1>`.
+- Nouvelle fonctionnalité **projets** (`src/projects/`) :
+  - `Project.ts` : classe `Project` (id, name, description, imageUrl, contractTypeId,
+    contractSignedOn, budget, isActive) + getter `isNew` + constructeur qui prend un
+    objet `initializer` optionnel.
+  - `MockProjects.ts` : tableau `MOCK_PROJECTS` de projets fictifs (`new Project({...})`).
+  - `ProjectsPage.tsx` : composant page qui affiche les données brutes avec
+    `<pre>{JSON.stringify(MOCK_PROJECTS, null, ' ')}</pre>`.
+- `App.tsx` : la citation a été remplacée par `<Greeter>` et `<ProjectsPage />`
+  dans une `<div className="container">` (classe de mise en page de mini.css).
+
+### Concepts à retenir
+- **Props** : les « paramètres » d'un composant, passés comme des attributs JSX
+  (`<Greeter first="Vincent" last="..." />`) et reçus comme **un seul objet** en
+  argument de la fonction. Elles sont en **lecture seule** (on ne les modifie pas).
+- **Déstructuration** des props dans la signature : `function Greeter({ first, last }: GreeterProps)`.
+- **Typer les props en TypeScript** avec un `type` (ou une `interface`) : TypeScript
+  signale à la compilation une prop manquante ou du mauvais type.
+- `import type { ... }` : importe uniquement un type (effacé à la compilation).
+- **`{ ... }` dans le JSX** : insère une expression JavaScript (variables, appels de
+  fonctions comme `JSON.stringify`).
+- **Organisation par fonctionnalité** : un dossier par « feature » (`greeter/`,
+  `projects/`) qui regroupe composants, types et données.
+- Classe TypeScript : propriétés avec valeurs par défaut, types union
+  (`number | undefined`), getter (`get isNew()`), paramètre optionnel (`initializer?`).
+
+### Code actuel (`projectpilot/src/App.tsx`)
+```tsx
+import Greeter from "./greeter/Greeter";
+import ProjectsPage from "./projects/ProjectsPage";
+
+function App() {
+  return (
+    <div className="container">
+      <Greeter first="Vincent" last="Desfontaines"/>
+      <ProjectsPage />
+    </div>
+  );
+}
+
+export default App;
+```
+
+### Points à retravailler / questions
+- Les changements (`App.tsx`, `src/greeter/`, `src/projects/`) ne sont pas encore commités.
+- Prochaine leçon **PropTypes** : vérification des props à l'exécution — à comparer
+  avec le typage TypeScript déjà en place (souvent redondant dans un projet TS).
+- `CLAUDE.md` mis à jour pour décrire le projet Vite + TypeScript (`projectpilot/`).
+
+---
+
 <!--
 Modèle pour la prochaine entrée (copier en bas du fichier) :
 
